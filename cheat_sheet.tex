@@ -1,0 +1,236 @@
+\documentclass[10pt,landscape]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{graphicx}
+
+% High-Contrast Color Palette
+\definecolor{primary}{RGB}{0, 51, 102}    % Deep Blue
+\definecolor{secondary}{RGB}{204, 0, 0}   % Crimson Red
+\definecolor{accent}{RGB}{0, 102, 51}     % Forest Green
+\definecolor{highlight}{RGB}{255, 140, 0} % Orange for warnings
+\definecolor{sidebar}{RGB}{240, 240, 240} % Light Gray
+
+\geometry{top=0.2in,bottom=0.2in,left=0.2in,right=0.2in}
+\pagestyle{empty}
+\setlength{\columnsep}{0.15in}
+\setlength{\parindent}{0pt}
+
+% Modern Box Style
+\newtcolorbox{cheatbox}[2][]{
+    enhanced,
+    colback=white,
+    colframe=primary,
+    fonttitle=\bfseries\large,
+    title=#2,
+    arc=3pt,
+    boxrule=1.2pt,
+    drop lifted shadow,
+    left=2pt, right=2pt, top=2pt, bottom=2pt,
+    #1
+}
+
+\newcommand{\alert}[1]{\textcolor{secondary}{\textbf{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{center}
+    {\Huge \textbf{🚀 THE NUMERICAL COMBAT SHEET}} \\
+    \textit{\large Modules 3--6: Identify the Pattern $\rightarrow$ Select the Tool $\rightarrow$ Crush the Math}
+\end{center}
+
+\begin{multicols*}{3}
+
+% --- MODULE 3 ---
+\begin{cheatbox}[colframe=secondary]{Module 3: Comparing Means \& Counts}
+\small
+\textbf{1. t-tests (Comparing 2 Groups)} \\
+\textit{Assumptions:} Normality, Independent Samples (unless Paired).
+\begin{itemize}[leftmargin=*]
+    \item \textbf{One-Sample t-test:} Compare sample mean $\bar{x}$ to known $\mu_0$.
+    \[ t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \]
+    \item \textbf{Independent Two-Sample t-test:} Compare Group A vs Group B.
+    \[ t = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}} \quad \text{(df varies)} \]
+    \item \textbf{Paired t-test:} Same group Before/After. Calculate difference $d = x_{after} - x_{before}$.
+    \[ t = \frac{\bar{d} - \mu_d}{s_d / \sqrt{n}} \quad (df = n-1) \]
+\end{itemize}
+
+\textbf{2. Chi-Square Tests ($\chi^2$)} \\
+\textit{Use for Categorical Data (Counts/Frequencies).}
+\[ \chi^2 = \sum \frac{(O - E)^2}{E} \]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Goodness of Fit:} Does data fit a distribution? ($df = k-1$)
+    \item \textbf{Independence:} Are two variables related? ($df = (r-1)(c-1)$)
+    \item \textbf{Rule:} If $\chi^2_{calc} > \chi^2_{crit}$, Reject $H_0$.
+\end{itemize}
+\end{cheatbox}
+
+% --- MODULE 4 ---
+\begin{cheatbox}[colframe=primary]{Module 4: Hypothesis Testing \& ANOVA}
+\small
+\textbf{The Workflow:}
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{State $H_0$ & $H_a$:}
+    \begin{itemize}
+        \item $H_0$: "No difference", "Status Quo" ($=, \leq, \geq$)
+        \item $H_a$: "Difference exists", "Change" ($\neq, >, <$)
+    \end{itemize}
+    \item \textbf{Test Statistic:} $z, t, F, \chi^2$
+    \item \textbf{P-value vs $\alpha$ (0.05):}
+    \begin{itemize}
+        \item \alert{If $p < \alpha \rightarrow$ Reject $H_0$} (Result is Significant)
+        \item If $p \geq \alpha \rightarrow$ Fail to Reject $H_0$
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Proportions (z-test)}
+Used for percentages/fractions.
+\[ z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}} \]
+\textit{Check:} $np_0 \geq 10$ and $n(1-p_0) \geq 10$.
+
+\textbf{ANOVA (Analysis of Variance)}
+Comparing means of \textbf{3+ Groups}.
+\begin{itemize}[leftmargin=*]
+    \item $H_0: \mu_1 = \mu_2 = \mu_3 = \dots$
+    \item $H_a$: At least one mean is different.
+    \item \textbf{F-Statistic:} $F = \frac{MSG}{MSE} = \frac{\text{Between-Group Var}}{\text{Within-Group Var}}$
+    \item If F is large $\rightarrow$ Groups are different.
+\end{itemize}
+
+\textbf{Confidence Intervals (CI)}
+\[ \text{Point Estimate} \pm (\text{Critical Value}) \times (\text{Std Error}) \]
+For Mean: $\bar{x} \pm t_{\alpha/2} (s/\sqrt{n})$
+\end{cheatbox}
+
+% --- MODULE 5 ---
+\begin{cheatbox}[colframe=accent]{Module 5: Regression & Forecasting}
+\small
+\textbf{1. Correlation ($r$)}
+\begin{itemize}[leftmargin=*]
+    \item Range: $-1 \le r \le +1$.
+    \item $+1$: Perfect positive linear relationship.
+    \item $0$: No linear relationship.
+\end{itemize}
+
+\textbf{2. Simple Linear Regression}
+Model: $y = \beta_0 + \beta_1 x + \epsilon$
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Prediction Equation:} $\hat{y} = b_0 + b_1 x$
+    \item \textbf{Slope ($b_1$):} Change in $y$ for 1 unit increase in $x$.
+    \item \textbf{$R^2$ (Coeff. of Determination):} \% of variance in $y$ explained by $x$.
+    \item \textbf{Residuals:} $e = y - \hat{y}$. Sum of residuals is always 0.
+\end{itemize}
+
+\textbf{3. Simple Exponential Smoothing (SES)}
+Used for time series with \textbf{NO Trend} and \textbf{NO Seasonality}.
+\[ F_{t+1} = \alpha A_t + (1 - \alpha) F_t \]
+\begin{itemize}[leftmargin=*]
+    \item $F_{t+1}$: Forecast for next period.
+    \item $A_t$: Actual value at current period.
+    \item $F_t$: Forecast used for current period.
+    \item $\alpha$: Smoothing constant ($0 < \alpha < 1$).
+    \item \alert{Tip:} High $\alpha$ reacts fast to recent changes (unstable). Low $\alpha$ is smoother (stable).
+\end{itemize}
+\end{cheatbox}
+
+% --- MODULE 6 ---
+\begin{cheatbox}[colframe=primary]{Module 6: Advanced Models}
+\small
+\textbf{1. Holt's Method (Trend Corrected)}
+Use when data has a \textbf{Trend} but no seasonality.
+\begin{itemize}[leftmargin=*]
+    \item Components: Level ($L_t$) and Trend ($T_t$).
+    \item Forecast: $F_{t+k} = L_t + k T_t$
+    \item Two constants: $\alpha$ (Level), $\beta$ (Trend).
+\end{itemize}
+
+\textbf{2. Moving Average (MA)}
+\[ F_{t+1} = \frac{A_t + A_{t-1} + \dots + A_{t-n+1}}{n} \]
+Smooths out noise. Larger $n$ = More smoothing.
+
+\textbf{3. Gaussian Mixture Models (GMM)}
+\textit{Concept:} "Soft Clustering". Data comes from a mix of $k$ Normal distributions (bells).
+\begin{itemize}[leftmargin=*]
+    \item Each point has a probability of belonging to each cluster.
+    \item Parameters: Means ($\mu_k$), Variances ($\sigma^2_k$), Weights ($\pi_k$).
+\end{itemize}
+
+\textbf{4. EM Algorithm (Expectation-Maximization)}
+Used to fit GMMs. Iterative process:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{E-Step (Expectation):} Guess the cluster labels (probabilities) given current parameters.
+    \item \textbf{M-Step (Maximization):} Update parameters ($\mu, \sigma, \pi$) to maximize likelihood given the labels.
+    \item Repeat until convergence.
+\end{itemize}
+
+\textbf{5. White Noise Test}
+Check residuals of a time series model.
+\begin{itemize}[leftmargin=*]
+    \item Ideal: Random, Mean = 0, Constant Variance, Uncorrelated.
+    \item If not white noise $\rightarrow$ Model is missing something!
+\end{itemize}
+\end{cheatbox}
+
+% --- CRITICAL TIPS ---
+\begin{cheatbox}[colframe=highlight, colback=white]{⚠️ CRITICAL EXAM TIPS}
+\small
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{SD vs SE:} In hypothesis tests, always use Standard Error: $SE = \sigma / \sqrt{n}$. Do not just use $\sigma$!
+    \item \textbf{Keywords:}
+    \begin{itemize}
+        \item "Proportion/Percentage" $\rightarrow$ z-test.
+        \item "Average/Mean" $\rightarrow$ t-test or ANOVA.
+        \item "Relationship" $\rightarrow$ Correlation/Regression.
+        \item "Trend" in Time Series $\rightarrow$ Holt's (not SES).
+    \end{itemize}
+    \item \textbf{Degrees of Freedom (df):}
+    \begin{itemize}
+        \item One sample t: $n-1$.
+        \item Regression: $n-2$.
+        \item ANOVA: $k-1$ (between), $N-k$ (within).
+    \end{itemize}
+    \item \textbf{Correlation $\neq$ Causation!} $r=0.9$ doesn't mean $x$ causes $y$.
+\end{enumerate}
+\end{cheatbox}
+
+% --- DECISION FLOW ---
+\begin{cheatbox}[colframe=black, colback=sidebar]{Decision Logic: What to use?}
+\footnotesize
+\textbf{Q1: Are you comparing groups?}
+\begin{itemize}[nosep]
+    \item Yes, 2 groups (Means) $\rightarrow$ \textbf{t-test}
+    \item Yes, 3+ groups (Means) $\rightarrow$ \textbf{ANOVA}
+    \item Yes, Categorical Counts $\rightarrow$ \textbf{Chi-Square}
+\end{itemize}
+\vspace{2mm}
+\textbf{Q2: Are you predicting a value?}
+\begin{itemize}[nosep]
+    \item Based on another variable ($x$) $\rightarrow$ \textbf{Regression}
+    \item Based on past history (Time) $\rightarrow$ \textbf{Forecasting}
+        \begin{itemize}[nosep]
+            \item No Trend $\rightarrow$ \textbf{SES} or \textbf{Mov Avg}
+            \item Trend $\rightarrow$ \textbf{Holt's}
+        \end{itemize}
+\end{itemize}
+\vspace{2mm}
+\textbf{Q3: Are you grouping data?}
+\begin{itemize}[nosep]
+    \item "Soft" groups with probabilities $\rightarrow$ \textbf{GMM}
+\end{itemize}
+\end{cheatbox}
+
+\begin{center}
+    \begin{tcolorbox}[colback=secondary!10,colframe=secondary,width=0.9\linewidth]
+        \centering \textbf{GOLDEN RULE:} If \textbf{p-value < $\alpha$}, Reject Null Hypothesis ($H_0$). \\
+        \textit{"If P is low, the Null must go!"}
+    \end{tcolorbox}
+\end{center}
+
+\end{multicols*}
+\end{document}
